@@ -38,7 +38,7 @@ function! s:get_each_target_path_list(target_path, path_prefix)
       " dera
       if 1 == s:is_ignore_path(f) | continue | endif
       let files = add(files , 
-            \ {'name' : substitute(substitute(f , a:path_prefix, "" , ""), "^/", "", "") , 'path' : f })
+            \ {'name' : substitute(substitute(f , '^\V' . escape(a:path_prefix, '\'), "" , ""), "^/", "", "") , 'path' : f })
     endfor
     return files
 endfunction
@@ -128,6 +128,6 @@ function! unite#sources#projectlocal#helper#projectlocal_root()
 
   let file = findfile(".projectfile" , "./;")
   if file == "" | return "" | endif
-  let dir = substitute(file, ".projectfile", "", "")
+  let dir = substitute(file, '\V.projectfile\$', "", "")
   return  dir
 endfunction
